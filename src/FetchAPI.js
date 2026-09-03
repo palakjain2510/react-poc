@@ -1,31 +1,36 @@
 import React,{useState,useEffect} from 'react';
+import useFetchAPI, {useFetch} from './useFetchAPI.js'
 
 export default function FetchApi(){
-    const [data,setData] = useState([]);
-    const [error,setError] = useState(null);
-    const [loading,setLoading] = useState(false);
+    const url = 'https://jsonplaceholde.typicode.com/todos';
+    // const [data,setData] = useState([]);
+    // const [error,setError] = useState(null);
+    // const [loading,setLoading] = useState(false);
 
+    const data = useFetchAPI(url,"GET");
+    // const {data,error,isLoading} = useFetch(url)
     useEffect(()=>{
-        setLoading(true);
-        fetch('https://jsonplaceholde.typicode.com/todos')
-            .then(resp=>{ if(resp.status!='200' || !resp.ok){
-                console.log(resp);
-                setError(resp.status+': Error in fetching data');
-                setLoading(false);
-                return [];
-            }
-            return resp.json()}
-                )
-            .then(data=>{ setLoading(false);
-                setData(data);
-            console.log(data)})
-            .catch((err)=>{
-                    setError('Error in fetching data:'+ err.message);
-                    setLoading(false);});
+
+        // setLoading(true);
+        // fetch('https://jsonplaceholde.typicode.com/todos')
+        //     .then(resp=>{ if(resp.status!='200' || !resp.ok){
+        //         console.log(resp);
+        //         setError(resp.status+': Error in fetching data');
+        //         setLoading(false);
+        //         return [];
+        //     }
+        //     return resp.json()}
+        //         )
+        //     .then(data=>{ setLoading(false);
+        //         setData(data);
+        //     console.log(data)})
+        //     .catch((err)=>{
+        //             setError('Error in fetching data:'+ err.message);
+        //             setLoading(false);});
     },[])
 
-  if (loading) return <p>Loading data...</p>;
-  if (error) return <p>Error: {error}</p>;
+//   if (isLoading) return <p>Loading data...</p>;
+//   if (error) return <p>Error: {error}</p>;
   if (!data || data.length<=0) return <p>No Data</p>;
 
   
